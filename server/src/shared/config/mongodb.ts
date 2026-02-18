@@ -15,7 +15,6 @@ export default class MongoConnection {
 
             MongoConnection.connection = mongoose.connection
 
-            MongoConnection.connection = mongoose.connection;
 
             logger.info(`MongoDB connected: ${config.mongo.uri}`);
 
@@ -39,7 +38,7 @@ export default class MongoConnection {
     /**
      * This helps to disconnet the active mongodb connection
      */
-    async disconnect() {
+    static async disconnect() {
         try {
             if (MongoConnection.connection) {
                 await mongoose.disconnect();
@@ -56,7 +55,7 @@ export default class MongoConnection {
      * Get the active connection
      * @returns {mongoose.Connection}
      */
-    getConnection() {
+    static getConnection() {
         return MongoConnection.connection;
     }
 }

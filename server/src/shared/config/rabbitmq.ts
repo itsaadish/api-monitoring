@@ -4,7 +4,8 @@ import amqplib,{type ChannelModel, type Channel} from "amqplib"
 
 
 class RabbitMq{
-    constructor(private connection:ChannelModel | null, private channel:Channel | null,private connecting:Boolean){
+    private connection:ChannelModel | null, private channel:Channel | null,private connecting:Boolean
+    constructor(){
         this.connection = null
         this.channel = null
         this.connecting = false
@@ -98,3 +99,5 @@ class RabbitMq{
         }
     }
 }
+
+export const rabbitMq = new RabbitMq()

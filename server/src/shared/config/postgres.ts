@@ -29,7 +29,7 @@ export default class Postgres {
     return Postgres.pool;
   }
 
-  async testConnection(): Promise<void> {
+  static async  testConnection(): Promise<void> {
     const client = await Postgres.getPool().connect();
     try {
       const result = await client.query("SELECT NOW()");
@@ -66,7 +66,7 @@ export default class Postgres {
     }
   }
 
-  async close(): Promise<void> {
+  static async close(): Promise<void> {
     if (Postgres.pool) {
       await Postgres.pool.end();
       Postgres.pool = null;
